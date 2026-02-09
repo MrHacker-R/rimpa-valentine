@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+*{box-sizing:border-box;font-family:'Comic Sans MS',cursive;}
+body{margin:0;background:pink;overflow:hidden}
+
+/* ===== PAGE ===== */
+.page{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:20px;
+  transform:scale(0);
+  transition:.6s ease;
+}
+.page.active{transform:scale(1)}
+
+/* ===== TEXT ===== */
+.title{
+  font-size:24px;
+  font-weight:bold;
+  font-style:italic;
+  text-align:center;
+}
+
+/* ===== GIF ===== */
+.gif{width:120px;margin:12px 0}
+
+/* ===== BUTTONS ===== */
+.btnRow{display:flex;gap:18px;margin-top:20px}
+.btn{
+  padding:10px 18px;border-radius:20px;
+  color:#fff;font-weight:bold;
+}
+.yes{background:#2196f3;transition:.3s}
+.no{background:red;position:relative}
+
+/* ===== SHAKE ===== */
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  50%{transform:translateX(6px)}
+  75%{transform:translateX(-6px)}
+  100%{transform:translateX(0)}
+}
+.shake{animation:shake .3s}
+
+/* ===== GIFTS ===== */
+.gifts{display:flex;gap:14px;margin-top:20px}
+.gift{text-align:center}
+.gift img{width:90px}
+
+/* ===== QUIZ ===== */
+.options{display:flex;flex-direction:column;gap:10px;margin-top:15px}
+.option{background:#fff;padding:10px;border-radius:12px}
+
+/* ===== PHOTOS GRID (GIFT 3) ===== */
+.photoGrid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  width:100%;
+  max-width:360px;
+  margin-top:20px;
+}
+.photo{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  border-radius:16px;
+  pointer-events:none;
+}
+
+/* ===== BACK ===== */
+.back{color:red;margin-top:20px}
+
+/* ===== MUSIC ===== */
+.musicBtn{margin-top:15px}
+</style>
+</head>
+
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div id="p1" class="page active">
+  <div class="title">Hey Rimpa💖, will you be my valentine ? ❤️💍</div>
+  <img id="mainGif" src="gif1.gif" class="gif">
+  <div class="btnRow">
+    <div id="yesBtn" class="btn yes" onclick="acceptYes()">Yes</div>
+    <div id="noBtn" class="btn no">No</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div id="p2" class="page">
+  <div class="title">Happy Valentine Day Baby 💍♥️✨</div>
+  <img src="gif10.gif" class="gif">
+
+  <div class="title">Somthing for you 😚</div>
+  <div class="gifts">
+    <div class="gift" onclick="openQuiz()"><img src="gif11.gif"><br>Gift 1</div>
+    <div class="gift" onclick="openLetter()"><img src="gif12.gif"><br>Gift 2</div>
+    <div class="gift" onclick="openPhotos()"><img src="gif13.gif"><br>Gift 3</div>
+  </div>
+
+  <div onclick="openFinal()" style="margin-top:20px">FINNALLY.....!</div>
+  <div class="musicBtn" onclick="toggleMusic()">music 🎶</div>
+</div>
+
+<!-- ================= QUIZ ================= -->
+<div id="quiz" class="page">
+  <div class="title">Quiz for you 😚</div>
+  <div id="qBox"></div>
+  <div class="back" onclick="backToGifts()">← back</div>
+</div>
+
+<!-- ================= LETTER ================= -->
+<div id="letter" class="page">
+  <div class="title">A letter For you 🥺</div>
+  <div style="font-size:14px;font-weight:bold;font-style:italic;text-align:left">
+My baby,<br><br>
+Thank you for being my person. I want to hold through every season of life.
+You are my home. You are my everything. And I love you so so much.
+Be same as you are and I am sorry for hurting you.
+No one can replace you from my heart, ur always be my no1.<br><br>
+Forever yours ❤️<br>
+R❤️R for infinity
+  </div>
+  <div class="back" onclick="backToGifts()">← back</div>
+</div>
+
+<!-- ================= PHOTOS (GIFT 3) ================= -->
+<div id="photos" class="page">
+  <div class="title">Look at the cutie 😭</div>
+  <div class="photoGrid">
+    <img src="photo1.jpg" class="photo">
+    <img src="photo2.jpg" class="photo">
+    <img src="photo3.jpg" class="photo">
+    <img src="photo4.jpg" class="photo">
+    <img src="photo5.jpg" class="photo">
+    <img src="photo6.jpg" class="photo">
+  </div>
+  <div class="back" onclick="backToGifts()">← back</div>
+</div>
+
+<!-- ================= FINAL (PHOTO7) ================= -->
+<div id="final" class="page">
+  <div class="title">You are my forever 🧿❤️</div>
+  <img src="photo7.jpg" class="photo">
+  <p style="font-size:13px;font-weight:bold;text-align:center">
+I love you more than can say ❤️ No matter what life takes us,
+my heart always chooses you 💙 Thank you for being my peace,
+my smile, my love, my sunshine. This valentine's day and every
+day after, I'm grateful to call you mine 💖
+  </p>
+</div>
+
+<audio id="bgMusic" src="music1.mp3" loop></audio>
+
+<script>
+const music=document.getElementById("bgMusic");
+music.volume=.4; music.play();
+
+/* ===== NO BUTTON ===== */
+const noTexts=[
+["pakka na 🙄?","gif2.gif"],
+["Dekho kintu 😒?","gif3.gif"],
+["Rimpa, plzzz 🥺","gif4.gif"],
+["Mana koro na 😋","gif5.gif"],
+["khub kharap hocche kintu 🙄!","gif6.gif"],
+["Ar akbar vabo!","gif7.gif"],
+["Mana koro na 😋","gif8.gif"],
+["Aro akbar vabo 🥱!","gif9.gif"]
+];
+
+let noCount=0;
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+
+noBtn.addEventListener("touchstart",escapeNo);
+noBtn.addEventListener("mouseover",escapeNo);
+
+function escapeNo(){
+  noBtn.classList.add("shake");
+  setTimeout(()=>noBtn.classList.remove("shake"),300);
+  let t=noTexts[noCount%noTexts.length];
+  noBtn.innerText=t[0];
+  document.getElementById("mainGif").src=t[1];
+  noBtn.style.transform=`translate(${Math.random()*160-80}px,${Math.random()*160-80}px)`;
+  yesBtn.style.transform=`scale(${1+noCount*0.15})`;
+  noCount++;
+}
+
+function acceptYes(){openPage("p2")}
+
+/* ===== PAGE NAV ===== */
+function openPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function openQuiz(){openPage("quiz");startQuiz()}
+function openLetter(){openPage("letter")}
+function openPhotos(){openPage("photos")}
+function openFinal(){openPage("final")}
+function backToGifts(){openPage("p2")}
+
+/* ===== QUIZ ===== */
+const questions=[
+{q:"Who is the absolute 'Boss' in our relationship 😋?",a:["Obviously Me 👸🏽","You","Hati 😋"],c:0},
+{q:"Who fights a lot 🙂?",a:["always you","No one","Me"],c:0},
+{q:"Where do you plan to spend rest of life 🥺?",a:["On space","In your heart","On Mars"],c:1},
+{q:"One last thing... Will you be mine →today, Tommorow, forever?",a:["Yes, forever! 💓","Let me think 🤔"],c:0}
+];
+let qi=0;
+
+function startQuiz(){qi=0;showQ()}
+function showQ(){
+  let q=questions[qi];
+  let h=`<div>${q.q}</div><div class="options">`;
+  q.a.forEach((o,i)=>h+=`<div class="option" onclick="pick(${i})">${o}</div>`);
+  document.getElementById("qBox").innerHTML=h+"</div>";
+}
+function pick(i){
+  if(i===questions[qi].c){
+    navigator.vibrate?.(80);
+    qi++;
+    qi<questions.length?showQ():document.getElementById("qBox").innerHTML="Yay you passed the test 😭❤️";
+  }else{
+    let m=document.createElement("div");
+    m.style.color="red";
+    m.innerText="ooho, please try again 😜";
+    document.getElementById("qBox").appendChild(m);
+    setTimeout(()=>m.remove(),500);
+  }
+}
+
+/* ===== MUSIC TOGGLE ===== */
+function toggleMusic(){music.paused?music.play():music.pause()}
+</script>
+
+</body>
+</html>
